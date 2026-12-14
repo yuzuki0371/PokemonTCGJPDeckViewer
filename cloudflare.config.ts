@@ -18,6 +18,9 @@ export default {
         headSamplingRate: 1,
         persist: true,
       },
+      issues: {
+        enabled: true,
+      },
     },
     assets: {
       notFoundHandling: "single-page-application",
