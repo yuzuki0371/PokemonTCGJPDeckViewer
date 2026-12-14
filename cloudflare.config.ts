@@ -6,6 +6,18 @@ export default {
     compatibilityDate: "2026-12-08",
     observability: {
       enabled: true,
+      headSamplingRate: 1,
+      logs: {
+        enabled: true,
+        headSamplingRate: 1,
+        invocationLogs: true,
+        persist: true,
+      },
+      traces: {
+        enabled: true,
+        headSamplingRate: 1,
+        persist: true,
+      },
     },
     assets: {
       notFoundHandling: "single-page-application",
