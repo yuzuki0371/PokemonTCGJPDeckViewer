@@ -6,15 +6,17 @@
 
 ## Deploy
 
-Cloudflare PagesのGitHub直接連携でデプロイ。mainブランチへのpush時にCloudflareが自動ビルド・デプロイする。
+Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携（Workers Builds）により、mainブランチへのpush時にCloudflareが自動ビルド・デプロイする。
 
 - ビルドコマンド: `pnpm build`
-- 出力ディレクトリ: `dist`
+- 出力ディレクトリ: `.cloudflare/output`（`@cloudflare/vite-plugin`が生成）
+- Workerの設定（SPAフォールバック・observabilityなど）: `cloudflare.config.ts`
+- 手動デプロイ: `pnpm run deploy`（`pnpm deploy`はpnpmの組み込みコマンドなので不可）
 - Node.jsバージョン: `.node-version` 参照
 
 ## CI
 
-- mainへのPRでは`check`（`pnpm check`）・`react-doctor`（GitHub Actions）・`Cloudflare Pages`（プレビュービルド）がrulesetの必須チェック。`pnpm check`が通ってもCloudflareのビルドだけ失敗することがあるので、依存更新時は`pnpm build`も確認する
+- mainへのPRでは`check`（`pnpm check`）・`react-doctor`（GitHub Actions）・`Workers Builds: pokemontcgjpdeckviewer`（プレビュービルド）が実行される。`pnpm check`が通ってもCloudflareのビルドだけ失敗することがあるので、依存更新時は`pnpm build`も確認する
 - mainのマージ方法はmerge commitのみ
 
 ## Configuration Notes
