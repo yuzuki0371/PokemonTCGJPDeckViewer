@@ -1,10 +1,10 @@
 # PokemonTCGJPDeckViewer
 
 [![CI](https://github.com/yuzuki0371/PokemonTCGJPDeckViewer/actions/workflows/ci.yml/badge.svg)](https://github.com/yuzuki0371/PokemonTCGJPDeckViewer/actions/workflows/ci.yml)
-[![Cloudflare Pages](https://img.shields.io/website?url=https%3A%2F%2Fpokemontcgjpdeckviewer.pages.dev&label=Cloudflare%20Pages)](https://pokemontcgjpdeckviewer.pages.dev)
+[![Cloudflare Workers](https://img.shields.io/website?url=https%3A%2F%2Fpokemontcgjpdeckviewer.yuzuki0371.com&label=Cloudflare%20Workers)](https://pokemontcgjpdeckviewer.yuzuki0371.com)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/static/v1?label=TypeScript&message=7%2E0&color=3178C6&logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/static/v1?label=TypeScript&message=7%2E1&color=3178C6&logo=typescript&logoColor=white)
 ![Vite+](https://img.shields.io/badge/Vite%2B-1-646CFF?logo=vite&logoColor=white)
 ![Node.js](https://img.shields.io/static/v1?label=Node%2Ejs&message=24&color=339933&logo=nodedotjs&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-12-FF5500?logo=pnpm&logoColor=white)
@@ -37,7 +37,7 @@
 - [Vite+](https://viteplus.dev/) (開発・ビルド・lint・フォーマットの統合ツールチェーン。Vite / Oxlint / Oxfmt を同梱)
 - Tailwind CSS v4 (スタイリング)
 - pnpm (パッケージマネージャー)
-- Cloudflare Pages (デプロイ)
+- Cloudflare Workers (デプロイ)
 
 ## セットアップ
 
@@ -74,6 +74,7 @@ pnpm dev
 - `pnpm preview` - ビルド後のプレビュー
 - `pnpm typecheck` - TypeScriptの型チェック
 - `pnpm doctor` - react-doctorによるReactアンチパターン検出
+- `pnpm run deploy` - Cloudflare Workersへの手動デプロイ
 
 ## 使用方法
 
@@ -122,7 +123,7 @@ pnpm dev
 1. Vite+によるフォーマット・コード検査・型チェック（`pnpm check`）
 2. react-doctorによるReactアンチパターン検出
 
-上記に加えてCloudflare Pagesのプレビュービルドも実行されます。
+上記に加えてCloudflare Workersのプレビュービルドも実行されます。
 
 ### 依存関係の更新
 
@@ -130,13 +131,15 @@ Dependabotが毎週月曜にReact・Vite+・Tailwind CSS関連のパッケージ
 
 ### 自動デプロイ
 
-Cloudflare PagesのGitHub直接連携により、`main`ブランチへのプッシュ時にCloudflareが自動でビルド・デプロイします。
+Cloudflare WorkersのGitHub連携（Workers Builds）により、`main`ブランチへのプッシュ時にCloudflareが自動でビルド・デプロイします。
 
-| 設定項目          | 値           |
-| ----------------- | ------------ |
-| ビルドコマンド    | `pnpm build` |
-| 出力ディレクトリ  | `dist`       |
-| Node.jsバージョン | `24`         |
+| 設定項目          | 値                   |
+| ----------------- | -------------------- |
+| ビルドコマンド    | `pnpm build`         |
+| 出力ディレクトリ  | `.cloudflare/output` |
+| Node.jsバージョン | `24`                 |
+
+Workerの設定は`cloudflare.config.ts`で管理しています。
 
 ## ライセンス
 
