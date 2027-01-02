@@ -13,14 +13,14 @@ const initialAppState: AppState = {
 export const useAppState = (): [AppState, AppActions] => {
   const [appState, setAppState] = useState<AppState>(initialAppState);
 
-  const setDeckList = useCallback((decks: DeckData[]) => {
+  const setDeckList = useCallback((decks: Array<DeckData>) => {
     setAppState(prev => ({
       ...prev,
       deckList: decks,
     }));
   }, []);
 
-  const addDecks = (decks: DeckData[]) => {
+  const addDecks = (decks: Array<DeckData>) => {
     setAppState(prev => ({
       ...prev,
       deckList: [...decks, ...prev.deckList],

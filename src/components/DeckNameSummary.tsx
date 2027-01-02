@@ -3,7 +3,7 @@ import type { DeckData } from "../types";
 import { aggregateDeckNames } from "../utils/deckUtils";
 
 interface DeckNameSummaryProps {
-  deckList: DeckData[];
+  deckList: Array<DeckData>;
   onDeckNameClick?: (deckName: string) => void;
 }
 

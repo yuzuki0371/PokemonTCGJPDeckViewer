@@ -46,7 +46,9 @@ export const createDeckData = (code: string, playerName?: string, deckName?: str
   const trimmedPlayerName = playerName?.trim();
   const trimmedDeckName = deckName?.trim();
 
-  if (!trimmedCode) return null;
+  if (!trimmedCode) {
+    return null;
+  }
 
   const imageUrl = generateDeckUrls(trimmedCode).view;
   return {
@@ -60,14 +62,20 @@ export const createDeckData = (code: string, playerName?: string, deckName?: str
 };
 
 // デッキ一覧をタブ区切りテキストに変換（Excel貼り付け用）
-export const generateDeckListTsv = (deckList: DeckData[]): string => {
+export const generateDeckListTsv = (deckList: Array<DeckData>): string => {
   return deckList.map(deck => `${deck.playerName || ""}\t${deck.code}\t${deck.deckName || ""}`).join("\n");
 };
 
 // デッキリストのフィルタリング
-export const filterDeckList = (deckList: DeckData[], filterText: string, exactMatch: boolean = false): DeckData[] => {
+export const filterDeckList = (
+  deckList: Array<DeckData>,
+  filterText: string,
+  exactMatch: boolean = false
+): Array<DeckData> => {
   const trimmed = filterText.trim().toLowerCase();
-  if (!trimmed) return deckList;
+  if (!trimmed) {
+    return deckList;
+  }
   return deckList.filter(deck => {
     const playerName = (deck.playerName || "").trim().toLowerCase();
     const deckName = (deck.deckName || "").trim().toLowerCase();
@@ -79,9 +87,11 @@ export const filterDeckList = (deckList: DeckData[], filterText: string, exactMa
 };
 
 // デッキ名集計
-export const aggregateDeckNames = (deckList: DeckData[]): DeckNameSummaryItem[] => {
+export const aggregateDeckNames = (deckList: Array<DeckData>): Array<DeckNameSummaryItem> => {
   const total = deckList.length;
-  if (total === 0) return [];
+  if (total === 0) {
+    return [];
+  }
 
   const counts = new Map<string, number>();
   for (const deck of deckList) {

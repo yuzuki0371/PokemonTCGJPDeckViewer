@@ -15,20 +15,13 @@ export interface AppError {
   type: ErrorType;
   message: string;
   originalError?: Error;
-  details?: Record<string, unknown>;
 }
 
 // エラー作成ヘルパー関数
-export const createAppError = (
-  type: ErrorType,
-  message: string,
-  originalError?: Error,
-  details?: Record<string, unknown>
-): AppError => ({
+export const createAppError = (type: ErrorType, message: string, originalError?: Error): AppError => ({
   type,
   message,
   originalError,
-  details,
 });
 
 // エラー判定ヘルパー関数

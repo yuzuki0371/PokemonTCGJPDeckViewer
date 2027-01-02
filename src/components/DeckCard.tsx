@@ -7,7 +7,7 @@ import { DeleteButton } from "./DeleteButton";
 
 interface DeckCardProps {
   deck: DeckData;
-  deckList: DeckData[];
+  deckList: Array<DeckData>;
   modalActions: ModalActions;
   onUpdateDeck: AppActions["updateDeck"];
   onRemove: (id: string) => void;

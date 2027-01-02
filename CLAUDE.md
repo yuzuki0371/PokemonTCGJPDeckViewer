@@ -22,6 +22,7 @@ Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携�
 ## Configuration Notes
 
 - **Vite+**: Vite / Oxlint / Oxfmt を統合したツールチェーン（`vite-plus`、CLIは`vp`）。設定は`vite.config.ts`に集約し、`defineConfig`は`vite-plus`からimportする
+  - **Lint**: `@cloudflare/oxlint-config`（`/vite-plus`エントリ）を`extends`し、プロジェクト固有のルールだけを`rules` / `overrides`に追加する。`env`と`ignorePatterns`は`extends`では引き継がれないため明示的に指定する
   - **Git hooks**: `vp hooks`で管理。pre-commit（`.vite-hooks/pre-commit`）で`vp staged`を実行し、`vite.config.ts`の`staged`に従いステージ済みファイルのフォーマットのみチェック。`prepare`スクリプト（`vp config`）でインストールされる。一時的にスキップする場合は`VP_GIT_HOOKS=0`
 - **pnpm**（`pnpm-workspace.yaml`）:
   - Vite+公式ドキュメントの構成に従い、`catalog`で`vite-plus`と`vite`（`npm:@voidzero-dev/vite-plus-core`のエイリアス）のバージョンを管理し、`overrides`で依存パッケージの`vite`もvite-plus-coreに統一する。`package.json`の`vite-plus`は`catalog:`を指定する
@@ -37,7 +38,7 @@ Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携�
 - **ユーティリティ関数** → 副作用なしの純粋関数として`src/utils/`に配置
 - **新しいhook** → `[State, Actions]`タプルを返すパターンに従う
 - **コンポーネント最適化** → presentationalコンポーネントは`React.memo()`、イベントハンドラーは`useCallback()`を使用
-- **useEffect内でのsetState** → 禁止（`react-hooks/set-state-in-effect`相当）。`vite.config.ts`のlintルールでは有効化していないため、レビューで注意しrefベースのパターンで代替
+- **useEffect内でのsetState** → 禁止（lintの`react/set-state-in-effect`で検出）。refベースのパターンなどで代替
 - **クリック可能な非ボタン要素** → `role="button"` / `tabIndex={0}` / `onKeyDown`（Enter/Space）を付与してアクセシビリティを確保
 - **render\* インライン関数** → コンポーネント外の名前付きコンポーネントに分離（React reconciliationの安定性のため）
 

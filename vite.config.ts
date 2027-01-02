@@ -1,3 +1,4 @@
+import cloudflareLint from "@cloudflare/oxlint-config/vite-plus";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -14,16 +15,21 @@ export default defineConfig({
     ignorePatterns: [],
   },
   lint: {
-    plugins: ["react", "typescript"],
-    env: {
-      browser: true,
-      es2022: true,
-    },
+    extends: [cloudflareLint],
+    env: cloudflareLint.env,
+    ignorePatterns: cloudflareLint.ignorePatterns,
     rules: {
-      "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn",
       "vite-plus/prefer-vite-plus-imports": "error",
     },
+    overrides: [
+      {
+        // JSXのイベントハンドラーにasync関数を渡せるようにする（rejectはハンドラー内で処理する）
+        files: ["**/*.tsx"],
+        rules: {
+          "typescript/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
+        },
+      },
+    ],
     options: {
       typeAware: true,
       typeCheck: true,

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useLayoutEffect } fr
 import { generateDeckUrls } from "../constants";
 import type { ModalState, ModalActions, AppActions, DeckData, DeckNameSummaryItem } from "../types";
 import { aggregateDeckNames } from "../utils/deckUtils";
+import { isTextInputTarget } from "../utils/domUtils";
 
 type EditableFieldName = "playerName" | "deckName";
 
@@ -16,7 +17,7 @@ interface ImageModalProps {
   totalDecks: number;
 
   // デッキ名候補用
-  deckList: DeckData[];
+  deckList: Array<DeckData>;
 }
 
 // --- Sub-components ---
@@ -30,7 +31,7 @@ interface EditableModalFieldProps {
   isEditing: boolean;
   editValue: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
-  suggestions: DeckNameSummaryItem[];
+  suggestions: Array<DeckNameSummaryItem>;
   selectedSuggestionIndex: number;
   suggestionListRef: React.RefObject<HTMLUListElement | null>;
   onStartEditing: () => void;
@@ -136,7 +137,7 @@ interface ModalInfoPanelProps {
   editingField: EditableFieldName | null;
   editValue: string;
   inputRef: React.RefObject<HTMLInputElement | null>;
-  suggestions: DeckNameSummaryItem[];
+  suggestions: Array<DeckNameSummaryItem>;
   selectedSuggestionIndex: number;
   suggestionListRef: React.RefObject<HTMLUListElement | null>;
   onStartEditing: (field: EditableFieldName) => void;
@@ -262,7 +263,7 @@ export const ImageModal = ({
   // 候補選択時にスクロール追従
   useEffect(() => {
     if (selectedSuggestionIndex >= 0 && suggestionListRef.current) {
-      const item = suggestionListRef.current.children[selectedSuggestionIndex] as HTMLElement | undefined;
+      const item = suggestionListRef.current.children.item(selectedSuggestionIndex);
       item?.scrollIntoView({ block: "nearest" });
     }
   }, [selectedSuggestionIndex]);
@@ -270,11 +271,17 @@ export const ImageModal = ({
   // dialog の showModal / close 制御
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog) {
+      return;
+    }
     if (modalState.enlargedImage) {
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+      }
     } else {
-      if (dialog.open) dialog.close();
+      if (dialog.open) {
+        dialog.close();
+      }
     }
   }, [modalState.enlargedImage]);
 
@@ -294,7 +301,9 @@ export const ImageModal = ({
 
   const startEditing = useCallback(
     (field: EditableFieldName) => {
-      if (!modalState.enlargedImage) return;
+      if (!modalState.enlargedImage) {
+        return;
+      }
       setEditingField(field);
       setEditValue(modalState.enlargedImage[field] || "");
     },
@@ -303,11 +312,15 @@ export const ImageModal = ({
 
   // デッキ名の入力候補（件数降順）
   const suggestions = useMemo(() => {
-    if (editingField !== "deckName" || deckList.length === 0) return [];
+    if (editingField !== "deckName" || deckList.length === 0) {
+      return [];
+    }
     const trimmed = editValue.trim().toLowerCase();
     return aggregateDeckNames(deckList)
       .filter(item => {
-        if (item.deckName === "未設定") return false;
+        if (item.deckName === "未設定") {
+          return false;
+        }
         return trimmed === "" || item.deckName.toLowerCase().includes(trimmed);
       })
       .slice(0, 10);
@@ -316,9 +329,12 @@ export const ImageModal = ({
   // Enterキーでデッキ名編集を開始
   useEffect(() => {
     const handleEnterKey = (e: KeyboardEvent) => {
-      if (!modalState.enlargedImage) return;
-      const target = e.target as HTMLElement;
-      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
+      if (!modalState.enlargedImage) {
+        return;
+      }
+      if (isTextInputTarget(e.target)) {
+        return;
+      }
       if (e.key === "Enter") {
         startEditing("deckName");
       }

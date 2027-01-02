@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import type { DeckData, ModalState, ModalActions, ModalImage } from "../types";
+import { isTextInputTarget } from "../utils/domUtils";
 
-export const useModalState = (deckList: DeckData[]): [ModalState, ModalActions] => {
+export const useModalState = (deckList: Array<DeckData>): [ModalState, ModalActions] => {
   const [modalState, setModalState] = useState<ModalState>({
     enlargedImage: null,
   });
@@ -27,7 +28,9 @@ export const useModalState = (deckList: DeckData[]): [ModalState, ModalActions] 
 
   const navigateModal = useCallback(
     (direction: "prev" | "next") => {
-      if (!modalState.enlargedImage || deckList.length === 0) return;
+      if (!modalState.enlargedImage || deckList.length === 0) {
+        return;
+      }
 
       const currentIndex = modalState.enlargedImage.index;
       let newIndex: number;
@@ -55,11 +58,14 @@ export const useModalState = (deckList: DeckData[]): [ModalState, ModalActions] 
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (!modalState.enlargedImage) return;
+      if (!modalState.enlargedImage) {
+        return;
+      }
 
       // 入力フィールドにフォーカス中はモーダルのキーボードショートカットを無効化
-      const target = e.target as HTMLElement;
-      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
+      if (isTextInputTarget(e.target)) {
+        return;
+      }
 
       switch (e.key) {
         case "Escape":
@@ -89,7 +95,7 @@ export const useModalState = (deckList: DeckData[]): [ModalState, ModalActions] 
   const handleKeyDownRef = useRef(handleKeyDown);
   useEffect(() => {
     handleKeyDownRef.current = handleKeyDown;
-  });
+  }, [handleKeyDown]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => handleKeyDownRef.current(e);
@@ -99,7 +105,9 @@ export const useModalState = (deckList: DeckData[]): [ModalState, ModalActions] 
 
   const updateModalImage = useCallback((updates: Partial<Pick<ModalImage, "playerName" | "deckName">>) => {
     setModalState(prev => {
-      if (!prev.enlargedImage) return prev;
+      if (!prev.enlargedImage) {
+        return prev;
+      }
       return {
         enlargedImage: { ...prev.enlargedImage, ...updates },
       };
