@@ -11,7 +11,7 @@ Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携�
 - ビルドコマンド: なし。デプロイコマンド（本番: `pnpm cf deploy`、プレビュー: `pnpm cf previews deploy`）がビルドも実行するため、設定すると二重にビルドされる
 - 出力ディレクトリ: `.cloudflare/output`（`@cloudflare/vite-plugin`が生成）
 - Workerの設定（SPAフォールバック・observabilityなど）: `cloudflare.config.ts`
-- 手動デプロイ: `vp exec cf deploy`（ビルドも実行）。`package.json`に`deploy`スクリプトは置かない
+- 手動デプロイ: 本番は`vp run deploy`、プレビューは`vp run deploy:preview`（どちらもビルドも実行）。`pnpm deploy`はpnpmの組み込みコマンドが優先されるため使わない
 - Node.jsバージョン: `.node-version` で一元管理（mise・Cloudflare・GitHub Actionsが参照）。`package.json`の`devEngines` / `engines`や`mise.toml`では指定しない
 
 ## CI

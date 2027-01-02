@@ -8,6 +8,8 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
+    "deploy": "cf deploy",
+    "deploy:preview": "cf previews deploy",
     "check": "vp check",
     "format": "vp fmt --write",
     "lint": "vp lint",

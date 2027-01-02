@@ -72,7 +72,8 @@ vp dev
 - `vp fmt` - コードフォーマット
 - `vp preview` - ビルド後のプレビュー
 - `vp run doctor` - react-doctorによるReactアンチパターン検出
-- `vp exec cf deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
+- `vp run deploy` - Cloudflare Workersの本番環境への手動デプロイ（ビルドも実行）
+- `vp run deploy:preview` - Cloudflare Workersのプレビュー環境への手動デプロイ（ビルドも実行）
 
 ## 使用方法
 
