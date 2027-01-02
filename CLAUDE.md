@@ -11,12 +11,12 @@ Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携�
 - ビルドコマンド: なし。デプロイコマンド（本番: `pnpm cf deploy`、プレビュー: `pnpm cf previews deploy`）がビルドも実行するため、設定すると二重にビルドされる
 - 出力ディレクトリ: `.cloudflare/output`（`@cloudflare/vite-plugin`が生成）
 - Workerの設定（SPAフォールバック・observabilityなど）: `cloudflare.config.ts`
-- 手動デプロイ: `pnpm cf deploy`（ビルドも実行）。`package.json`に`deploy`スクリプトは置かない
+- 手動デプロイ: `vp exec cf deploy`（ビルドも実行）。`package.json`に`deploy`スクリプトは置かない
 - Node.jsバージョン: `.node-version` で一元管理（mise・Cloudflare・GitHub Actionsが参照）。`package.json`の`devEngines` / `engines`や`mise.toml`では指定しない
 
 ## CI
 
-- mainへのPRでは`check`（`setup-vp`で環境構築し`vp check`を実行）・`react-doctor`（GitHub Actions）・`Workers Builds: pokemontcgjpdeckviewer`（プレビュービルド）が実行される。`pnpm check`が通ってもCloudflareのビルドだけ失敗することがあるので、依存更新時は`pnpm build`も確認する
+- mainへのPRでは`check`（`setup-vp`で環境構築し`vp check`を実行）・`react-doctor`（GitHub Actions）・`Workers Builds: pokemontcgjpdeckviewer`（プレビュービルド）が実行される。`vp check`が通ってもCloudflareのビルドだけ失敗することがあるので、依存更新時は`vp build`も確認する
 - mainのマージ方法はmerge commitのみ
 
 ## Configuration Notes

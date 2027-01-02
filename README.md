@@ -44,14 +44,14 @@
 ### 前提条件
 
 - Node.js 24（正確なバージョンは `.node-version` で指定。[mise](https://mise.jdx.dev/)などのバージョン管理ツールでの導入を推奨）
-- [pnpm](https://pnpm.io/) （パッケージマネージャー）
+- [Vite+](https://viteplus.dev/guide/) のグローバルCLI `vp`（pnpmは`package.json`の`packageManager`に従い`vp`が使用）
 
 ### インストール
 
 ```bash
 git clone https://github.com/yuzuki0371/PokemonTCGJPDeckViewer.git
 cd PokemonTCGJPDeckViewer
-pnpm install
+vp install
 ```
 
 ## 開発
@@ -59,20 +59,20 @@ pnpm install
 ### 開発サーバーの起動
 
 ```bash
-pnpm dev
+vp dev
 ```
 
 ブラウザで `http://localhost:5173` を開いてアプリケーションにアクセスできます。
 
 ### その他のコマンド
 
-- `pnpm build` - 本番用ビルド
-- `pnpm check` - フォーマット・コード検査・型チェックを一括実行
-- `pnpm lint` - コード検査（型チェック含む）
-- `pnpm format` - コードフォーマット
-- `pnpm preview` - ビルド後のプレビュー
-- `pnpm doctor` - react-doctorによるReactアンチパターン検出
-- `pnpm cf deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
+- `vp build` - 本番用ビルド
+- `vp check` - フォーマット・コード検査・型チェックを一括実行
+- `vp lint` - コード検査（型チェック含む）
+- `vp fmt` - コードフォーマット
+- `vp preview` - ビルド後のプレビュー
+- `vp run doctor` - react-doctorによるReactアンチパターン検出
+- `vp exec cf deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
 
 ## 使用方法
 
