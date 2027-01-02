@@ -70,11 +70,9 @@ pnpm dev
 - `pnpm check` - フォーマット・コード検査・型チェックを一括実行
 - `pnpm lint` - コード検査（型チェック含む）
 - `pnpm format` - コードフォーマット
-- `pnpm format:check` - フォーマットのチェック
 - `pnpm preview` - ビルド後のプレビュー
-- `pnpm typecheck` - TypeScriptの型チェック
 - `pnpm doctor` - react-doctorによるReactアンチパターン検出
-- `pnpm deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
+- `pnpm cf deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
 
 ## 使用方法
 
@@ -120,7 +118,7 @@ pnpm dev
 
 `main`ブランチへのプルリクエスト時にGitHub Actionsで以下のチェックが自動実行されます：
 
-1. Vite+によるフォーマット・コード検査・型チェック（`pnpm check`）
+1. Vite+によるフォーマット・コード検査・型チェック（`vp check`）
 2. react-doctorによるReactアンチパターン検出
 
 上記に加えてCloudflare Workersのプレビュービルドも実行されます。
@@ -136,7 +134,7 @@ Cloudflare WorkersのGitHub連携（Workers Builds）により、`main`ブラン
 | 設定項目          | 値                                     |
 | ----------------- | -------------------------------------- |
 | ビルドコマンド    | なし（デプロイコマンドがビルドも実行） |
-| デプロイコマンド  | `pnpm deploy`                          |
+| デプロイコマンド  | `pnpm cf deploy`                       |
 | 出力ディレクトリ  | `.cloudflare/output`                   |
 | Node.jsバージョン | `.node-version` 参照                   |
 
