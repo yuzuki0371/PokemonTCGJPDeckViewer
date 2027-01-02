@@ -24,10 +24,10 @@ Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携�
 - **Vite+**: Vite / Oxlint / Oxfmt を統合したツールチェーン（`vite-plus`、CLIは`vp`）。設定は`vite.config.ts`に集約し、`defineConfig`は`vite-plus`からimportする
   - **Git hooks**: `vp hooks`で管理。pre-commit（`.vite-hooks/pre-commit`）で`vp staged`を実行し、`vite.config.ts`の`staged`に従いステージ済みファイルのフォーマットのみチェック。`prepare`スクリプト（`vp config`）でインストールされる。一時的にスキップする場合は`VP_GIT_HOOKS=0`
 - **pnpm**（`pnpm-workspace.yaml`）:
-  - `vite`の`npm:`エイリアス（`@voidzero-dev/vite-plus-core`）、catalog、overridesは使わない。Dependabotが`npm:`エイリアスを更新できず、`vite-plus`とvite-plus-coreのバージョンがずれてビルドが壊れるため。vite-plus-coreは`vite-plus`の依存として同じバージョンで入る
-    - `@vitejs/plugin-react` / `@tailwindcss/vite`のpeer依存`vite`には本家viteが入る（vite-plus-coreとは別物）
+  - Vite+公式ドキュメントの構成に従い、`catalog`で`vite-plus`と`vite`（`npm:@voidzero-dev/vite-plus-core`のエイリアス）のバージョンを管理し、`overrides`で依存パッケージの`vite`もvite-plus-coreに統一する。`package.json`の`vite-plus`は`catalog:`を指定する
+    - `vite-plus`とvite-plus-coreは必ず同時に、対応するバージョンへ手動で更新する（ずれるとビルドが壊れる）。Dependabotは`npm:`エイリアスを更新できないため、`vite-plus`と`@vitejs/*`は対象外にしている（`.github/dependabot.yml`）
     - viteのクライアント型は`vite-plus/client`を参照する（`src/vite-env.d.ts`）
-  - `minimumReleaseAge`（7日）を設定。公開直後のバージョンはインストールできない
+  - `minimumReleaseAge`（7日）を設定。公開直後のバージョンはインストールできない。ただしVite+関連（`vite-plus`・`@voidzero-dev/*`・oxlint・oxfmt・tsrs・vitestなど）は`minimumReleaseAgeExclude`で除外している
 
 ## Development Guidelines
 
