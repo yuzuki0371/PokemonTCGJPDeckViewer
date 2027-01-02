@@ -43,7 +43,7 @@
 
 ### 前提条件
 
-- Node.js 24（`.node-version` で指定。`package.json` の `devEngines` により、条件を満たさない場合はpnpmが自動でダウンロード）
+- Node.js 24（正確なバージョンは `.node-version` で指定。[mise](https://mise.jdx.dev/)などのバージョン管理ツールでの導入を推奨）
 - [pnpm](https://pnpm.io/) （パッケージマネージャー）
 
 ### インストール
@@ -74,7 +74,7 @@ pnpm dev
 - `pnpm preview` - ビルド後のプレビュー
 - `pnpm typecheck` - TypeScriptの型チェック
 - `pnpm doctor` - react-doctorによるReactアンチパターン検出
-- `pnpm run deploy` - Cloudflare Workersへの手動デプロイ
+- `pnpm deploy` - Cloudflare Workersへの手動デプロイ（ビルドも実行）
 
 ## 使用方法
 
@@ -133,11 +133,12 @@ Dependabotが毎週月曜にReact・Vite+・Tailwind CSS関連のパッケージ
 
 Cloudflare WorkersのGitHub連携（Workers Builds）により、`main`ブランチへのプッシュ時にCloudflareが自動でビルド・デプロイします。
 
-| 設定項目          | 値                   |
-| ----------------- | -------------------- |
-| ビルドコマンド    | `pnpm build`         |
-| 出力ディレクトリ  | `.cloudflare/output` |
-| Node.jsバージョン | `24`                 |
+| 設定項目          | 値                                     |
+| ----------------- | -------------------------------------- |
+| ビルドコマンド    | なし（デプロイコマンドがビルドも実行） |
+| デプロイコマンド  | `pnpm deploy`                          |
+| 出力ディレクトリ  | `.cloudflare/output`                   |
+| Node.jsバージョン | `.node-version` 参照                   |
 
 Workerの設定は`cloudflare.config.ts`で管理しています。
 

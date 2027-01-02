@@ -8,11 +8,11 @@
 
 Cloudflare Workers（静的アセット配信）にデプロイ。GitHub連携（Workers Builds）により、mainブランチへのpush時にCloudflareが自動ビルド・デプロイする。
 
-- ビルドコマンド: `pnpm build`
+- ビルドコマンド: なし。デプロイコマンド（本番: `pnpm deploy`、プレビュー: `pnpm cf previews deploy`）がビルドも実行するため、設定すると二重にビルドされる
 - 出力ディレクトリ: `.cloudflare/output`（`@cloudflare/vite-plugin`が生成）
 - Workerの設定（SPAフォールバック・observabilityなど）: `cloudflare.config.ts`
-- 手動デプロイ: `pnpm run deploy`（`pnpm deploy`はpnpmの組み込みコマンドなので不可）
-- Node.jsバージョン: `.node-version` 参照
+- 手動デプロイ: `pnpm deploy`（`cf deploy`。ビルドも実行）
+- Node.jsバージョン: `.node-version` で一元管理（mise・Cloudflare・GitHub Actionsが参照）。`package.json`の`devEngines` / `engines`や`mise.toml`では指定しない
 
 ## CI
 

@@ -32,15 +32,5 @@
     "typescript": "7.1.2",
     "vite-plus": "1.11.1"
   },
-  "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": "^24.0.0",
-      "onFail": "download"
-    }
-  },
-  "engines": {
-    "node": "^24.0.0"
-  },
   "packageManager": "pnpm@12.30.1"
 }
