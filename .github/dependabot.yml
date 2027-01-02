@@ -48,6 +48,7 @@ updates:
       timezone: Asia/Tokyo
     allow:
       - dependency-name: "millionco/react-doctor"
+      - dependency-name: "voidzero-dev/setup-vp"
     assignees:
       - yuzuki0371
     labels:

@@ -126,7 +126,7 @@ vp dev
 
 ### 依存関係の更新
 
-Dependabotが毎週月曜にReact・Tailwind CSS関連のパッケージと、GitHub Actionsのreact-doctorの更新PRを作成します（メジャーアップデートは対象外、公開から7日経過したバージョンのみ）。Vite+関連のパッケージはDependabotの対象外のため、手動で更新します。
+Dependabotが毎週月曜にReact・Tailwind CSS関連のパッケージと、GitHub Actionsのreact-doctor・setup-vpの更新PRを作成します（公開から7日経過したバージョンのみ。npmパッケージのメジャーアップデートは対象外）。Vite+関連のnpmパッケージはDependabotの対象外のため、手動で更新します。
 
 ### 自動デプロイ
 
