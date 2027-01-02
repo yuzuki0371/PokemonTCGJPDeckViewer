@@ -2,12 +2,19 @@ import { useState, useEffect, useCallback } from "react";
 import type { ViewSettings, ViewSettingsActions, ViewMode, CardSize, TabMode } from "../types";
 import { DEFAULT_VIEW_SETTINGS, VIEW_SETTINGS_STORAGE_KEY } from "../constants";
 
+// 保存形式はこのhookが管理しているため、オブジェクトであることだけを確認する
+const isStoredSettings = (value: unknown): value is Partial<ViewSettings> =>
+  typeof value === "object" && value !== null;
+
 // localStorageから設定を読み込む関数
 const loadSettingsFromStorage = (): ViewSettings => {
   try {
     const stored = localStorage.getItem(VIEW_SETTINGS_STORAGE_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored) as Partial<ViewSettings>;
+      const parsed: unknown = JSON.parse(stored);
+      if (!isStoredSettings(parsed)) {
+        return DEFAULT_VIEW_SETTINGS;
+      }
       return {
         viewMode: parsed.viewMode || DEFAULT_VIEW_SETTINGS.viewMode,
         cardSize: parsed.cardSize || DEFAULT_VIEW_SETTINGS.cardSize,

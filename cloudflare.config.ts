@@ -4,6 +4,8 @@ export default {
   worker: {
     name: "pokemontcgjpdeckviewer",
     compatibilityDate: "2026-12-08",
+    workersDev: false,
+    previewUrls: false,
     observability: {
       enabled: true,
       headSamplingRate: 1,

@@ -12,7 +12,7 @@ export const useDeckManager = (
   appActions: AppActions,
   formState: FormState,
   formActions: FormActions,
-  saveDeckList: (decks: DeckData[]) => AppError | null
+  saveDeckList: (decks: Array<DeckData>) => AppError | null
 ) => {
   // フォーム送信のメインハンドラー
   const handleSubmit = async (e: React.FormEvent) => {

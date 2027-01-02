@@ -9,13 +9,13 @@ export interface UIState {
 }
 
 export interface AppState {
-  deckList: DeckData[];
+  deckList: Array<DeckData>;
   ui: UIState;
 }
 
 export interface AppActions {
-  setDeckList: (decks: DeckData[]) => void;
-  addDecks: (decks: DeckData[]) => void;
+  setDeckList: (decks: Array<DeckData>) => void;
+  addDecks: (decks: Array<DeckData>) => void;
   removeDeck: (id: string) => void;
   updateDeck: (id: string, updates: Partial<Pick<DeckData, "playerName" | "deckName">>) => void;
   clearAll: () => void;

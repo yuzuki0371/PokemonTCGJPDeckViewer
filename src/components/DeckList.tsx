@@ -15,7 +15,7 @@ import { UI_MESSAGES } from "../constants/messages";
 import { generateDeckListTsv } from "../utils/deckUtils";
 
 interface DeckListProps {
-  deckList: DeckData[];
+  deckList: Array<DeckData>;
   totalDeckCount: number;
   filterState: FilterState;
   filterActions: FilterActions;
@@ -41,7 +41,12 @@ export const DeckList = ({
 
   const handleCopy = useCallback(async () => {
     const tsv = generateDeckListTsv(deckList);
-    await navigator.clipboard.writeText(tsv);
+    try {
+      await navigator.clipboard.writeText(tsv);
+    } catch (error) {
+      console.error("Failed to copy deck list:", error);
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }, [deckList]);

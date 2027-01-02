@@ -5,9 +5,14 @@ import { STORAGE_KEYS } from "../constants/storage";
 import { ERROR_MESSAGES } from "../constants/messages";
 
 interface UseLocalStorageResult {
-  loadDeckList: () => { data: DeckData[]; error: AppError | null };
-  saveDeckList: (decks: DeckData[]) => AppError | null;
+  loadDeckList: () => { data: Array<DeckData>; error: AppError | null };
+  saveDeckList: (decks: Array<DeckData>) => AppError | null;
 }
+
+type StoredDeck = Omit<DeckData, "addedAt"> & { addedAt: string };
+
+// 保存形式はsaveDeckListが管理しているため、配列であることだけを確認する
+const isStoredDeckList = (value: unknown): value is Array<StoredDeck> => Array.isArray(value);
 
 const handleLoadError = (error: unknown): AppError => {
   if (error instanceof Error) {
@@ -37,17 +42,15 @@ const handleSaveError = (error: unknown): AppError => {
   );
 };
 
-const loadDeckList = (): { data: DeckData[]; error: AppError | null } => {
+const loadDeckList = (): { data: Array<DeckData>; error: AppError | null } => {
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.DECK_LIST);
     if (stored) {
-      const parsed = JSON.parse(stored);
-      const data = parsed.map(
-        (deck: { id: string; code: string; playerName?: string; imageUrl: string; addedAt: string }) => ({
-          ...deck,
-          addedAt: new Date(deck.addedAt),
-        })
-      );
+      const parsed: unknown = JSON.parse(stored);
+      if (!isStoredDeckList(parsed)) {
+        throw new Error("Stored deck list is not an array");
+      }
+      const data = parsed.map(deck => ({ ...deck, addedAt: new Date(deck.addedAt) }));
       return { data, error: null };
     }
     return { data: [], error: null };
@@ -58,7 +61,7 @@ const loadDeckList = (): { data: DeckData[]; error: AppError | null } => {
   }
 };
 
-const saveDeckList = (decks: DeckData[]): AppError | null => {
+const saveDeckList = (decks: Array<DeckData>): AppError | null => {
   try {
     const serialized = decks.map(deck => ({
       ...deck,

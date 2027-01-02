@@ -43,15 +43,15 @@
 
 ### 前提条件
 
-- Node.js 24（`.node-version` で指定。`package.json` の `devEngines` により、条件を満たさない場合はpnpmが自動でダウンロード）
-- [pnpm](https://pnpm.io/) （パッケージマネージャー）
+- Node.js 24（正確なバージョンは `.node-version` で指定。[mise](https://mise.jdx.dev/)などのバージョン管理ツールでの導入を推奨）
+- [Vite+](https://viteplus.dev/guide/) のグローバルCLI `vp`（pnpmは`package.json`の`packageManager`に従い`vp`が使用）
 
 ### インストール
 
 ```bash
 git clone https://github.com/yuzuki0371/PokemonTCGJPDeckViewer.git
 cd PokemonTCGJPDeckViewer
-pnpm install
+vp install
 ```
 
 ## 開発
@@ -59,22 +59,21 @@ pnpm install
 ### 開発サーバーの起動
 
 ```bash
-pnpm dev
+vp dev
 ```
 
 ブラウザで `http://localhost:5173` を開いてアプリケーションにアクセスできます。
 
 ### その他のコマンド
 
-- `pnpm build` - 本番用ビルド
-- `pnpm check` - フォーマット・コード検査・型チェックを一括実行
-- `pnpm lint` - コード検査（型チェック含む）
-- `pnpm format` - コードフォーマット
-- `pnpm format:check` - フォーマットのチェック
-- `pnpm preview` - ビルド後のプレビュー
-- `pnpm typecheck` - TypeScriptの型チェック
-- `pnpm doctor` - react-doctorによるReactアンチパターン検出
-- `pnpm run deploy` - Cloudflare Workersへの手動デプロイ
+- `vp build` - 本番用ビルド
+- `vp check` - フォーマット・コード検査・型チェックを一括実行
+- `vp lint` - コード検査（型チェック含む）
+- `vp fmt` - コードフォーマット
+- `vp preview` - ビルド後のプレビュー
+- `vp run doctor` - react-doctorによるReactアンチパターン検出
+- `vp run deploy` - Cloudflare Workersの本番環境への手動デプロイ（ビルドも実行）
+- `vp run deploy:preview` - Cloudflare Workersのプレビュー環境への手動デプロイ（ビルドも実行）
 
 ## 使用方法
 
@@ -120,24 +119,25 @@ pnpm dev
 
 `main`ブランチへのプルリクエスト時にGitHub Actionsで以下のチェックが自動実行されます：
 
-1. Vite+によるフォーマット・コード検査・型チェック（`pnpm check`）
+1. Vite+によるフォーマット・コード検査・型チェック（`vp check`）
 2. react-doctorによるReactアンチパターン検出
 
 上記に加えてCloudflare Workersのプレビュービルドも実行されます。
 
 ### 依存関係の更新
 
-Dependabotが毎週月曜にReact・Vite+・Tailwind CSS関連のパッケージと、GitHub Actionsのreact-doctorの更新PRを作成します（メジャーアップデートは対象外、公開から7日経過したバージョンのみ）。
+Dependabotが毎週月曜にReact・Tailwind CSS関連のパッケージと、GitHub Actionsのreact-doctor・setup-vpの更新PRを作成します（公開から7日経過したバージョンのみ。npmパッケージのメジャーアップデートは対象外）。Vite+関連のnpmパッケージはDependabotの対象外のため、手動で更新します。
 
 ### 自動デプロイ
 
 Cloudflare WorkersのGitHub連携（Workers Builds）により、`main`ブランチへのプッシュ時にCloudflareが自動でビルド・デプロイします。
 
-| 設定項目          | 値                   |
-| ----------------- | -------------------- |
-| ビルドコマンド    | `pnpm build`         |
-| 出力ディレクトリ  | `.cloudflare/output` |
-| Node.jsバージョン | `24`                 |
+| 設定項目          | 値                                     |
+| ----------------- | -------------------------------------- |
+| ビルドコマンド    | なし（デプロイコマンドがビルドも実行） |
+| デプロイコマンド  | `pnpm cf deploy`                       |
+| 出力ディレクトリ  | `.cloudflare/output`                   |
+| Node.jsバージョン | `.node-version` 参照                   |
 
 Workerの設定は`cloudflare.config.ts`で管理しています。
 

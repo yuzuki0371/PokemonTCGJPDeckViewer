@@ -18,8 +18,8 @@ export interface ParsedLine {
 
 // 一括処理結果型
 export interface BulkProcessResult {
-  newDecks: DeckData[];
-  errors: string[];
+  newDecks: Array<DeckData>;
+  errors: Array<string>;
 }
 
 // デッキ名集計結果型
